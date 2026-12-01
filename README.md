@@ -4,14 +4,15 @@ Responsive React + TypeScript frontend for a 5×5 warehouse, backed by a Django 
 
 ## Repositories and hosted demo
 
-Replace these placeholders after creating the repositories and deploying:
+- UI repository: https://github.com/sharma1402/warehouse-management-ui
+- API repository: https://github.com/sharma1402/warehouse-management-api
+- Hosted UI: https://warehouse-management-ui-mu.vercel.app
+- Hosted API: https://warehouse-management-api-production.up.railway.app
+- Browser login: https://warehouse-management-ui-mu.vercel.app/login
+- API setup guide: [API repository README](https://github.com/sharma1402/warehouse-management-api/blob/main/README.md)
 
-- UI repository: **[ADD PUBLIC UI GITHUB URL]**
-- API repository: **[ADD PUBLIC API GITHUB URL]**
-- Hosted UI: **[ADD HTTPS UI URL]**
-- Hosted API: **[ADD HTTPS API URL]**
-- Browser login: **[ADD HOSTED LOGIN URL]**
-- API setup guide: link to the committed `README.md` in the public API repository.
+Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician` (hosted passwords are supplied
+separately in the submission form, never committed).
 
 ## Features
 
@@ -89,12 +90,15 @@ npm run build
 
 - Shuttle operations update application state immediately. Physical hardware, movement animation and battery simulation are not implemented.
 - Seven-day history is reproducible illustrative sample data, not actual historical measurements. See [DESIGN.md](./DESIGN.md).
-- Local evaluation uses SQLite on the API side; hosted deployment must use persistent relational storage, not ephemeral filesystem storage.
-- Free hosting may sleep or have cold starts. Add provider-specific limitations after deployment.
+- Local evaluation uses SQLite (honouring `SQLITE_PATH`); the hosted API runs on Railway with a managed
+  **PostgreSQL** database (via `DATABASE_URL`), so hosted data is durable across redeploys.
+- Hosted on free tiers: the UI is a Vercel static site; the API runs on Railway. The Railway service may
+  cold-start after idle (first request can take ~30–60s) and the free trial credit covers roughly the
+  14-day demo window. Vercel serves the UI with no cold start.
 - Record any other incomplete feature or known defect discovered during final verification here.
 
 ## Documentation
 
 - [Design decisions](./DESIGN.md)
 - [AI usage and verification](./AI_USAGE.md)
-- Link the API repository's committed `README.md` here before submission.
+- [API repository setup README](https://github.com/sharma1402/warehouse-management-api/blob/main/README.md)
